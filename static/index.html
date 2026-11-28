@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 小红书代运营工作台</title>
+<style>
+:root {--bg:#f6f7fb;--ink:#182033;--sub:#66718a;--line:#e7eaf0;--white:#fff;--accent:#ed515f;--dark:#222d48;--shadow:0 8px 28px rgba(31,44,73,.05)}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif} button,input,textarea,select{font:inherit} button{cursor:pointer}
+header{background:var(--white);border-bottom:1px solid var(--line);height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1260px)/2));gap:12px}
+.logo{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800}.logoMark{width:34px;height:34px;background:var(--accent);color:#fff;display:grid;place-items:center;border-radius:10px}.tiny{font-size:12px;color:var(--sub)}
+.container{max-width:1260px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:330px minmax(0,1fr);align-items:start;gap:20px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px}.panel+.panel{margin-top:16px}
+h1,h2,h3,p{margin-top:0}h1{font-size:20px;margin-bottom:5px}h2{font-size:16px;margin-bottom:18px}h3{font-size:14px;margin-bottom:12px}p{color:var(--sub)}
+.label{display:block;font-weight:650;font-size:13px;margin:14px 0 7px}.label:first-child{margin-top:0}
+input[type=text],input[type=number],textarea,select{width:100%;border:1px solid #dce1e9;background:#fff;border-radius:9px;padding:10px 12px;color:var(--ink);outline:none}textarea{resize:vertical;min-height:80px}input:focus,textarea:focus,select:focus{border-color:#fa6974;box-shadow:0 0 0 3px rgba(237,81,95,.09)}
+.row{display:flex;gap:10px;align-items:center}.row>*{min-width:0;flex:1}
+.btn{border:1px solid #dce2ea;border-radius:10px;padding:11px 15px;background:#fff;font-weight:650;color:var(--dark)}.btn:hover{filter:brightness(.98)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.dark{background:var(--dark);color:#fff;border-color:var(--dark)}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.wide{width:100%;margin-top:17px}.muted{color:var(--sub)}.help{font-size:12px;color:var(--sub);margin-top:6px}
+.pill{border-radius:999px;padding:5px 9px;background:#f1f3f8;font-size:11px;color:#57617a;font-weight:650}.pill.good{color:#1f8662;background:#e7f8ef}.pill.bad{color:#a76525;background:#fff1de}.tags{display:flex;gap:6px;flex-wrap:wrap}
+.summary{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.summary h2{margin:0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{border:none;border-radius:9px;background:#f3f4f8;color:#5f6880;padding:9px 14px;font-weight:600}.tab.active{background:#ffecef;color:#d63747}
+.notice{padding:12px 13px;border-radius:10px;background:#fff8e9;border:1px solid #f5e5c2;color:#856329;font-size:12px;margin:12px 0}.notegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.note{border:1px solid var(--line);border-radius:12px;padding:14px;position:relative;min-width:0;transition:.15s}.note.checked{border-color:#f49aa2;background:#fffbfb}.noteTop{display:flex;gap:9px;align-items:flex-start}.noteTitle{font-weight:700;line-height:1.5;flex:1;overflow-wrap:anywhere}.note input{width:17px;height:17px;accent-color:var(--accent);margin:2px 0}.note p{font-size:12px;margin:9px 0 8px;min-height:38px;max-height:58px;overflow:hidden}.note a{color:#647baa;text-decoration:none;font-size:12px}.note a:hover{text-decoration:underline}
+.progress{border:1px dashed #e1e5ec;border-radius:14px;padding:36px;text-align:center;color:#7d889a;background:#fcfcfd}.progress strong{display:block;font-size:15px;color:#49566e;margin:6px 0}.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.sep{border-top:1px solid var(--line);margin:18px 0}.selectn{font-size:12px;color:var(--sub)}
+.results{display:grid;grid-template-columns:1fr;gap:16px}.outputTitle{font-size:23px;line-height:1.35;letter-spacing:-.4px;margin-bottom:12px}.outline{border:1px solid #e9edf2;background:#fbfcfe;border-radius:11px;padding:15px}.outline p{margin:0 0 9px;color:#33415b}.outline p:last-child{margin-bottom:0}.outputField{width:100%;min-height:300px;line-height:1.95;white-space:pre-wrap}.titleSelect{border:1px solid #e8eaf0;padding:10px 12px;border-radius:10px;margin-bottom:8px;cursor:pointer}.titleSelect.active{background:#fff5f6;border-color:#f7b4bc}.history{max-height:330px;overflow:auto}.historyItem{padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.historyItem:last-child{border:none}.historyItem strong{display:block;font-size:13px}.historyItem small{color:#778096}
+.status{margin:15px 0;padding:11px 13px;border-radius:10px;background:#e9f6ee;color:#25744c;display:none}.status.error{display:block;background:#ffeded;color:#b43442}.status.show{display:block}.status a{color:inherit}
+footer{text-align:center;color:#8b92a1;font-size:12px;margin:34px 0}
+@media(max-width:850px){header{padding:0 18px}.container{grid-template-columns:1fr}.notegrid{grid-template-columns:1fr}.panel{padding:17px}}
+</style></head><body>
+<header><div class="logo"><div class="logoMark">✳</div><span>AI 小红书代运营工作台</span></div><span class="tiny">账号定位 · 选题洞察 · 原创内容</span></header>
+<div class="container">
+  <aside>
+    <section class="panel"><h2>① 账号定位</h2>
+      <label class="label" for="preset">选择账号模板</label><select id="preset"><option value="">自定义账号</option></select>
+      <label class="label" for="account">账号类型 / 名称</label><input id="account" type="text" placeholder="如：消费维权科普号" value="消费维权科普号">
+      <label class="label" for="persona">内容人设与语气</label><textarea id="persona" rows="3">专业、通俗、有同理心，不夸大法律结果</textarea>
+      <label class="label" for="audience">目标读者</label><textarea id="audience" rows="2">遇到医美、婚介、健身、培训退款纠纷的消费者</textarea>
+      <label class="label" for="goal">运营目标</label><input id="goal" type="text" value="吸引有真实纠纷的咨询读者">
+    </section>
+    <section class="panel"><h2>② 本次内容要求</h2>
+      <label class="label" for="keywords">搜索关键词</label><textarea id="keywords" rows="2" placeholder="医美退款，剩余次数，材料费">医美剩余项目退款，材料费</textarea>
+      <label class="label" for="topic">拟写选题</label><input id="topic" type="text" value="医美套餐没做完，机构却要扣全部材料费">
+      <div class="row"><div><label class="label" for="style">文章风格</label><select id="style"><option>专业科普</option><option>痛点拆解</option><option>经验总结</option><option>问答清单</option><option>避坑提醒</option></select></div><div><label class="label" for="length">正文字数</label><input id="length" type="number" min="350" max="1100" value="700"></div></div>
+      <button id="searchBtn" class="btn wide dark">搜索相关笔记</button>
+      <button id="generateBtn" class="btn wide primary">✦ 分析并生成原创文章</button>
+      <div id="status" class="status"></div>
+    </section>
+    <section class="panel"><h2>接口状态</h2><div class="tags"><span id="searchStatus" class="pill">搜索未检查</span><span id="aiStatus" class="pill">模型未检查</span></div><p class="help">若没配置搜索 API，可手动导入参考笔记。搜索服务只返回索引候选，不代表真实爆文排名。</p></section>
+    <section class="panel"><h2>历史草稿</h2><div id="history" class="history"><span class="tiny">暂无记录</span></div></section>
+  </aside>
+  <main>
+    <section class="panel"><div class="summary"><div><h1>③ 发现选题参考</h1><p style="margin:5px 0 0">检索相关内容，选择有启发的标题和角度</p></div><span id="sourceTotal" class="pill">0 条候选</span></div>
+      <div class="tabs"><button id="tabSearch" class="tab active">网页搜索候选</button><button id="tabManual" class="tab">人工导入参考</button></div>
+      <div id="searchArea"><div class="notice">公开搜索的网页排名不是小红书真实热度榜。第一版不提供未经核实的点赞、收藏和评论数据，也不会冒充“爆款”榜单。</div><div class="tools"><span class="selectn" id="selectedCount">已选 0 条参考</span><button class="btn" id="clearSources">清空候选</button></div><div id="notes" class="notegrid"><div class="progress" style="grid-column:1/-1">⌕<strong>还没有搜索候选</strong>填写关键词，点击左侧「搜索相关笔记」</div></div></div>
+      <div id="manualArea" style="display:none"><label class="label" for="manualNotes">每行一条：标题 | 笔记网址 | 参考摘要（可不填）</label><textarea id="manualNotes" rows="8" placeholder="健身卡退费为何按原价扣 | https://www.xiaohongshu.com/explore/... | 讨论优惠价格与原价结算纠纷"></textarea><p class="help">仅粘贴你有权使用的内容；建议写摘要，不要批量复制别人全文。可以只输入标题。</p><button id="importBtn" class="btn dark">导入到参考资料</button></div>
+    </section>
+    <section class="panel"><div class="summary"><div><h1>④ AI 原创文章草稿</h1><p style="margin:5px 0 0">输出三个标题、正文、封面文案、话题标签</p></div><span class="pill">审核后发布</span></div>
+      <div id="emptyResult" class="progress">✦<strong>尚未生成文章</strong>左侧配置账号与选题，再点击「分析并生成原创文章」</div>
+      <div id="articleResult" style="display:none" class="results">
+        <div><h3>标题备选（点击切换）</h3><div id="titleChoices"></div></div>
+        <div><h3>正文（可直接编辑）</h3><textarea id="articleBody" class="outputField"></textarea></div>
+        <div><h3>封面文案</h3><textarea id="coverText" rows="2"></textarea></div>
+        <div><h3>话题标签</h3><input type="text" id="hashtags" /></div>
+        <div><h3>选题依据与提醒</h3><div id="analysis" class="outline"></div></div>
+        <div><h3>参考资料</h3><div id="sourcesUsed" class="outline"></div></div>
+        <div class="row"><button id="copyBtn" class="btn primary">复制文章</button><button id="downloadBtn" class="btn">导出 TXT</button></div>
+        <p class="help">生成稿已自动保存原始版本；当前页面的手动编辑不会反写到历史记录。引用的来源应人工核查。</p>
+      </div>
+    </section>
+  </main>
+</div><footer>个人本地 MVP · 不直接抓取小红书私有接口 · 不自动发布 · 高风险内容需人工审核</footer>
+<script>
+const $=id=>document.getElementById(id); const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let notes=[], selected=new Set(), article=null, chosenTitle=0;
+function busy(el,on,text){el.disabled=on;if(on){el.dataset.was=el.textContent;el.textContent=text;}else{el.textContent=el.dataset.was||el.textContent;}}
+function msg(s,error=false){const e=$('status'); e.textContent=s;e.className='status '+(error?'error':'show');}
+function fields(){return {account_type:$('account').value.trim(),persona:$('persona').value.trim(),audience:$('audience').value.trim(),goal:$('goal').value.trim(),keywords:$('keywords').value.trim(),topic:$('topic').value.trim(),style:$('style').value,length:Number($('length').value)};}
+async function json(url,opts){const res=await fetch(url,opts);const obj=await res.json();if(!res.ok)throw Error(obj.error||'请求失败');return obj;}
+function renderNotes(){ $('sourceTotal').textContent=notes.length+' 条候选'; $('selectedCount').textContent='已选 '+selected.size+' 条参考';$('notes').innerHTML=notes.length?notes.map((n,i)=>`<div class="note ${selected.has(n.id)?'checked':''}"><div class="noteTop"><input aria-label="选择参考笔记" type="checkbox" data-id="${esc(n.id)}" ${selected.has(n.id)?'checked':''}/><div class="noteTitle">${esc(n.title||'未命名标题')}</div></div><p>${esc(n.excerpt||'未提供摘要')}</p><div class="tags"><span class="pill">${esc(n.origin||'参考内容')}</span>${n.published_at?`<span class="pill">${esc(n.published_at.slice(0,16))}</span>`:''}</div>${n.url?`<div style="margin-top:10px"><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">查看原始链接 ↗</a></div>`:''}</div>`).join(''):'<div class="progress" style="grid-column:1/-1">⌕<strong>当前无候选</strong>点击搜索，或切换人工导入</div>'; $('notes').querySelectorAll('input[data-id]').forEach(e=>e.addEventListener('change',ev=>{if(ev.target.checked)selected.add(ev.target.dataset.id);else selected.delete(ev.target.dataset.id);renderNotes()}));}
+async function search(){const btn=$('searchBtn');busy(btn,true,'正在搜索…');msg('正在检索公开网页索引…');try{const r=await json('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fields())});const manual=notes.filter(n=>n.origin==='人工参考');notes=[...manual,...r.items.map((x,i)=>({...x,id:'web-'+i}))];selected=new Set([...selected].filter(id=>manual.some(n=>n.id===id)));renderNotes();showTab('search');msg(`完成：找到 ${r.items.length} 条公开网页索引候选。${r.warnings?.length?' 部分搜索失败：'+r.warnings.join('；'):''}`);}catch(e){msg(e.message,true);}finally{busy(btn,false);}}
+function importManual(){const raw=$('manualNotes').value.trim();if(!raw)return msg('请先粘贴至少一条参考内容',true);let added=0;raw.split(/\n/).filter(Boolean).slice(0,40).forEach((line,i)=>{const [title,url, ...rest]=line.split('|').map(v=>v.trim());if(!title)return;let valid='';try{if(url&&url.startsWith('https://'))valid=url;}catch(e){}const id='manual-'+Date.now()+'-'+i;notes.push({id,title,url:valid,excerpt:rest.join(' | '),origin:'人工参考',published_at:''});selected.add(id);added++;});renderNotes();showTab('search');msg(`成功导入 ${added} 条参考内容，并自动选中。`);}
+async function generate(){let v=fields();if(!v.account_type||!v.topic)return msg('请填写账号类型和拟写选题',true);v.sources=notes.filter(n=>selected.has(n.id)).slice(0,8);const btn=$('generateBtn');busy(btn,true,'正在生成…');msg(`已选 ${v.sources.length} 条参考，正在生成原创文章…`);try{article=await json('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)});chosenTitle=0;renderArticle();loadHistory();msg('文章已生成并保存原始版本。请审核事实与合规风险。');}catch(e){msg(e.message,true);}finally{busy(btn,false);}}
+function renderArticle(){if(!article)return;$('emptyResult').style.display='none';$('articleResult').style.display='grid';$('titleChoices').innerHTML=(article.titles||[]).map((t,i)=>`<div class="titleSelect ${chosenTitle===i?'active':''}" data-title-index="${i}">${i+1}. ${esc(t)}</div>`).join('');$('titleChoices').querySelectorAll('[data-title-index]').forEach(el=>el.addEventListener('click',()=>{chosenTitle=Number(el.dataset.titleIndex);renderTitles();}));$('articleBody').value=article.body||'';$('coverText').value=article.cover_text||'';$('hashtags').value=(article.hashtags||[]).join(' ');$('analysis').textContent=article.analysis||'—';$('sourcesUsed').innerHTML=(article.sources||[]).length?(article.sources||[]).map(s=>`<p>${esc(s.title)} ${s.url?.startsWith('https://')?`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">原文</a>`:''}</p>`).join(''):'<p>本次未选参考资料，根据账号定位和用户选题生成，请自行补充事实来源。</p>';}
+function renderTitles(){$('titleChoices').querySelectorAll('.titleSelect').forEach((e,i)=>e.classList.toggle('active',i===chosenTitle));}
+function exportText(){return `${article?.titles?.[chosenTitle]||$('topic').value}\n\n${$('articleBody').value}\n\n封面文案：${$('coverText').value}\n话题标签：${$('hashtags').value}`;}
+async function copyArticle(){try{await navigator.clipboard.writeText(exportText());msg('文章已复制到剪贴板');}catch(e){msg('浏览器未授权复制，请手动选中内容复制',true);}}
+function download(){const file=new Blob([exportText()],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download='小红书草稿-'+new Date().toISOString().slice(0,10)+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+async function loadHistory(){try{const r=await json('/api/history');$('history').innerHTML=r.items.length?r.items.map(h=>`<div class="historyItem" data-article="${h.id}"><strong>${esc(h.title)}</strong><small>${esc(h.account_type)} · ${esc(h.created_at.slice(0,16).replace('T',' '))} UTC</small></div>`).join(''):'<span class="tiny">暂无记录</span>';$('history').querySelectorAll('[data-article]').forEach(el=>el.addEventListener('click',async()=>{try{const r=await json('/api/article/'+el.dataset.article);article=r.article;chosenTitle=0;renderArticle();msg('已打开历史草稿。');}catch(e){msg(e.message,true);}}));}catch(e){console.warn(e)}}
+function showTab(which){const manual=which==='manual';$('searchArea').style.display=manual?'none':'block';$('manualArea').style.display=manual?'block':'none';$('tabSearch').classList.toggle('active',!manual);$('tabManual').classList.toggle('active',manual);}
+async function boot(){try{const d=await json('/api/config');for(const [i,p] of d.presets.entries()){const o=document.createElement('option');o.value=i;o.textContent=p.name;$('preset').appendChild(o)}$('preset').addEventListener('change',()=>{if($('preset').value==='')return;const p=d.presets[Number($('preset').value)];if(!p)return;$('account').value=p.name;$('persona').value=p.persona;$('audience').value=p.audience;$('goal').value=p.goal;});$('searchStatus').className='pill '+(d.search_ready?'good':'bad');$('searchStatus').textContent=d.search_ready?'搜索已配置':'搜索未配置';$('aiStatus').className='pill '+(d.ai_ready?'good':'bad');$('aiStatus').textContent=d.ai_ready?'AI 已配置':'AI 未配置';}catch(e){msg('配置读取失败：'+e.message,true);}loadHistory();}
+$('searchBtn').addEventListener('click',search);$('generateBtn').addEventListener('click',generate);$('tabSearch').addEventListener('click',()=>showTab('search'));$('tabManual').addEventListener('click',()=>showTab('manual'));$('importBtn').addEventListener('click',importManual);$('clearSources').addEventListener('click',()=>{notes=[];selected.clear();renderNotes();});$('copyBtn').addEventListener('click',copyArticle);$('downloadBtn').addEventListener('click',download);boot();
+</script></body></html>
